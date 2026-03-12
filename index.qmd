@@ -1,0 +1,39 @@
+---
+title: "Mini-project"
+subtitle: "INFO 3312/5312 - Spring 2026"
+author: "Your name"
+date: today
+format: html
+---
+
+# Data
+
+```{r}
+#| label: load-packages
+
+# add code here
+```
+
+# Exploratory work
+
+## Data exploration
+
+
+## Exploratory sketches
+
+
+# Preparing a plot
+
+## Data wrangling
+
+
+## The first plot
+
+
+# Advanced styling
+
+
+# Reflection
+
+
+# Generative AI (GAI) self-reflection

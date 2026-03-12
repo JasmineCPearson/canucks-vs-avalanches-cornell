@@ -1,0 +1,11 @@
+Imports:
+  usethis,
+  styler,
+  reprex,
+  miniUI,
+  devtools,
+  gitcreds,
+  tidyverse,
+  ggthemes,
+  janitor,
+  colorspace
