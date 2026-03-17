@@ -1,7 +1,7 @@
 ---
 title: "Mini-project"
 subtitle: "INFO 3312/5312 - Spring 2026"
-author: "Your name"
+author: Jasmine Pearson
 date: today
 format: html
 ---
@@ -11,13 +11,70 @@ format: html
 ```{r}
 #| label: load-packages
 
+library(tidyverse)
+library(ggplot2)
+
 # add code here
+checkouts <- read_csv("data/top_500_spl_df.csv.gz")
+checkouts
 ```
+
+The "Top 500 “Greatest” Novels (1021-2015)" dataset consists of book records from the
+Seattle Public Library that is sized as 350,893 x 46, meaning there are 350,893
+records separate, and 46 different variables that could be explored such as if books are
+digital or physical (usageclass), number of checkouts (checkouts), 
+the title of the book (title), and other relevant data for each record. Important 
+idea to note is that there are only 500 books in this list, but different formats 
+of how the book was utilized, the type of labeling of the subject, and the checkout
+month of the book, leading to the same book taking up more than 1 row.
+
+Here is a complete list of its variables: 
+
+**TODO: Ask at OH - Is this what he means when he says list variables?**
+
+usageclass: denotes if the item is “physical” or “digital.”
+checkouttype: denotes the vendor tool used to check out the item.
+materialtype: describes the type of item checked out (examples: book, song, movie, music, magazine).
+checkoutyear: the 4-digit year of checkout for this record.
+checkoutmonth: the month of checkout for this record.
+checkouts: a count of the number of times the title was checked out within the “checkout month.”
+isbn: a comma-separated list of isbns associated with the item record for the checkout.
+title: the full title and subtitle of an individual item.
+creator: the author or entity responsible for authoring the item according to the spl.
+subjects: the subject of the item as it appears in the catalog.
+publisher: the publisher of the title.
+publicationyear: the year from the catalog record in which the item was published, printed, or copyrighted.
 
 # Exploratory work
 
+```{r}
+
+#Looking at more popular checkout months
+ggplot(data = checkouts, mapping = aes(x = checkoutmonth, y = checkouts)) +
+    geom_col()
+
+#Looking at more popular checkout months
+ggplot(data = checkouts, mapping = aes(x = checkoutmonth, y = checkouts, fill = author_gender)) +
+    geom_col(position = "dodge")
+
+#Looking at month vs rank
+ggplot(data = checkouts, mapping = aes(x = checkoutmonth, y = top_500_rank)) +
+    geom_smooth(se = FALSE)
+
+
+#Looking at ratings vs ranking, expect to see relationship, but did not
+ggplot(data = checkouts, mapping = aes(x = gr_avg_rating, y = top_500_rank)) +
+    geom_point()
+
+``` 
+
 ## Data exploration
 
+Summarize and visualize key aspects of the dataset
+
+Identify interesting patterns, trends, or relationships in the data
+
+Document your findings - what are you learning through this exploration? How is this informing your visualization ideas?
 
 ## Exploratory sketches
 
