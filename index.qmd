@@ -32,34 +32,30 @@ usageclass: denotes if the item is “physical” or “digital.” checkouttype
 ## Data exploration
 
 Summarize and visualize key aspects of the dataset
+Identify interesting patterns, trends, or relationships in the data
+Document your findings - what are you learning through this exploration? How is this informing your visualization ideas?
 
 ```{r}
-
 #Looking at more popular checkout months
 ggplot(data = checkouts, mapping = aes(x = checkoutmonth, y = checkouts)) +
-  geom_col()
+  geom_col() +
+  scale_x_continuous(breaks = 1:12)
+```
 
-#Looking at more popular checkout months
-ggplot(
-  data = checkouts,
-  mapping = aes(x = checkoutmonth, y = checkouts, fill = author_gender)
-) +
-  geom_col(position = "dodge")
+In this plot, we can observe that there are more checkouts during 
 
+```{r}
 #Looking at month vs rank
 ggplot(data = checkouts, mapping = aes(x = checkoutmonth, y = top_500_rank)) +
-  geom_smooth(se = FALSE)
+  geom_col()
+```
 
-
+```{r}
 #Looking at ratings vs ranking, expect to see relationship, but did not
 ggplot(data = checkouts, mapping = aes(x = gr_avg_rating, y = top_500_rank)) +
   geom_point()
-
 ```
 
-Identify interesting patterns, trends, or relationships in the data
-
-Document your findings - what are you learning through this exploration? How is this informing your visualization ideas?
 
 ## Exploratory sketches
 
