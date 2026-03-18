@@ -116,14 +116,50 @@ more book sales of digital than physical.
 
 ## Exploratory sketches
 
+Sketch out at least two distinct visualization ideas on paper or using a digital tool2
+For each sketch, describe:
+The grammar of graphics for the chart (e.g., layers, mappings, scales). It need not be completely worked out yet – for example, you may not have decided on the exact color palette, but you should have a clear idea of the basic structure of the chart and how the data will be mapped to visual channels.
+The rationale behind your design choices (e.g., chart type, color scheme, layout)
+The intended message or insight to be communicated
+Reflect on the strengths and weaknesses of each sketch and explain why you ultimately chose one to pursue
+
+TODO: Sketches go here
+
 # Preparing a plot
 
 ## Data wrangling
 
+TODO: Data cleaning goes here
+
 ## The first plot
+
+TODO: ggplot goes here
+
+TODO: save into plot
 
 # Advanced styling
 
+Make it shine! This is where you take the basic plot you created in the previous section and refine it to a polished, high-quality visualization. Adjustments you will likely make include:
+
+Fine-tuning colors, fonts, and other stylistic elements
+Adding titles, labels, and annotations to enhance clarity
+Implementing custom themes or styles to align with your design vision
+Improving layout, spacing, and aspect ratio for better readability
+Ensuring accessibility and usability of the visualization
+
+TODO: function theme here
+
+TODO: apply fundtion theme to the graph
+
 # Reflection
+
+Given the time constraints, it’s unlikely that your chart will be perfect. However, it’s important to reflect on your design choices and the effectiveness of your visualization. Address the following questions in your reflection:
+
+How well does your final visualization communicate the intended message or insight?
+What design choices did you make to enhance clarity and engagement?
+What challenges did you encounter during the design process, and how did you address them?
+If you had more time, what additional improvements or refinements would you make to your visualization?
+
+TODO:
 
 # Generative AI (GAI) self-reflection
