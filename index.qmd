@@ -16,18 +16,27 @@ library(ggplot2)
 library(skimr)
 library(ggtext)
 
-# add code here
+#Downloading code
 checkouts <- read_csv("data/top_500_spl_df.csv.gz")
 skim(checkouts)
 ```
 
 The "Top 500 “Greatest” Novels (1021-2015)" dataset consists of book records from the Seattle Public Library that is sized as 350,893 x 46, meaning there are 350,893 records separate, and 46 different variables that could be explored such as if books are digital or physical (usageclass), number of checkouts (checkouts), the title of the book (title), and other relevant data for each record. Important idea to note is that there are only 500 books in this list, but different formats of how the book was utilized, the type of labeling of the subject, and the checkout month of the book, leading to the same book taking up more than 1 row.
 
-Here is a complete list of its variables:
+Here is a complete list of the variables of interest:
 
-**TODO: Ask at OH - Is this what he means when he says list variables?**
-
-usageclass: denotes if the item is “physical” or “digital.” checkouttype: denotes the vendor tool used to check out the item. materialtype: describes the type of item checked out (examples: book, song, movie, music, magazine). checkoutyear: the 4-digit year of checkout for this record. checkoutmonth: the month of checkout for this record. checkouts: a count of the number of times the title was checked out within the “checkout month.” isbn: a comma-separated list of isbns associated with the item record for the checkout. title: the full title and subtitle of an individual item. creator: the author or entity responsible for authoring the item according to the spl. subjects: the subject of the item as it appears in the catalog. publisher: the publisher of the title. publicationyear: the year from the catalog record in which the item was published, printed, or copyrighted.
+-   usageclass: denotes if the item is “physical” or “digital.”
+-   checkouttype: denotes the vendor tool used to check out the item.
+-   materialtype: describes the type of item checked out (examples: book, song, movie, music, magazine).
+-   checkoutyear: the 4-digit year of checkout for this record.
+-   checkoutmonth: the month of checkout for this record.
+-   checkouts: a count of the number of times the title was checked out within the “checkout month.”
+-   isbn: a comma-separated list of isbns associated with the item record for the checkout.
+-   title: the full title and subtitle of an individual item.
+-   creator: the author or entity responsible for authoring the item according to the spl.
+-   subjects: the subject of the item as it appears in the catalog.
+-   publisher: the publisher of the title.
+-   publicationyear: the year from the catalog record in which the item was published, printed, or copyrighted.
 
 # Exploratory work
 
@@ -73,18 +82,148 @@ skim(as.numeric(checkouts$publicationyear))
 
 My last exploration was more numeric, as I noticed that when trying to graph publication year, I would get consistent errors. The publication years (at a glance) range from the mid 1800's to the early 2000's, but there is also a lot of cleaning that needs to be done for further analysis.
 
-**Key Takeaways** Overall, the exploratory analysis helped me understand specific patterns such as when I should be be seeing more sales on average, such as more digital type of books being sold as the years get closer to 2025, and nothing specific to the checkout month other than that in Spring months, we may expect more book sales of digital than physical. Additionally, it helps me create expectations for what needs to be cleaned within the
+**Key Takeaways** Overall, the exploratory analysis helped me understand specific patterns such as when I should be be seeing more sales on average, such as more digital type of books being sold as the years get closer to 2025, and nothing specific to the checkout month other than that in Spring months, we may expect more book sales of digital than physical. Additionally, it helps me create expectations for what needs to be cleaned within the dataset
 
 ## Exploratory sketches
 
 Sketch out at least two distinct visualization ideas on paper or using a digital tool2 For each sketch, describe: The grammar of graphics for the chart (e.g., layers, mappings, scales). It need not be completely worked out yet – for example, you may not have decided on the exact color palette, but you should have a clear idea of the basic structure of the chart and how the data will be mapped to visual channels. The rationale behind your design choices (e.g., chart type, color scheme, layout) The intended message or insight to be communicated Reflect on the strengths and weaknesses of each sketch and explain why you ultimately chose one to pursue
 
-![Sketch1](images/sketch1.png) Layer Data Mapping Statistical transformation (stat) Geometric object (geom) Position adjustment (position) Scale Coordinate system (coord) Faceting (facet) Defaults Data Mapping
+![Sketch1](images/sketch1.png)
 
-![Sketch2](images/sketch2.png) Layer Data Mapping Statistical transformation (stat) Geometric object (geom) Position adjustment (position) Scale Coordinate system (coord) Faceting (facet) Defaults Data Mapping
+[Grammar of Graphics For Sketch 1]{.underline}
+
+Layer 1:
+
+-   Data = checkouts
+-   Mapping
+    -   x = publicationyear
+    -   y = checkouts
+    -   fill = usageclass
+-   Statistical transformation (stat) **None**
+-   Geometric object (geom)
+    -   geom_smooth()
+-   Position adjustment (position) **None**
+-   Scale Coordinate system (coord) **None**
+-   Faceting (facet) **None - Potentially facet by Usage Class**
+
+Layer 2:
+
+-   Data = checkouts
+-   Mapping
+    -   x = publicationyear
+    -   y = checkouts
+    -   fill = usageclass
+-   Statistical transformation (stat) **None**
+-   Geometric object (geom)
+    -   geom_point() - (for shapes)
+-   Position adjustment (position) **None**
+-   Scale Coordinate system (coord) **None**
+-   Faceting (facet) **None - Potentially facet by Usage Class**
+
+[The rationale behind your design choices (e.g., chart type, color scheme, layout):]{.underline}
+
+The idea behind this graph was to make the most accessible and digestible kind of graph for
+
+an audience to comprehend. I think making the two lines separate colors with separate shapes
+
+will allow for someone to differentiate the different usageclasses from each other, while also
+
+making the publishing year accessible to understand by going from left to right, past to future.
+
+I will continue to play around with this, but this is the basis of the idea if I choose visualization.
+
+[The intended message or insight to be communicated:]{.underline}
+
+The intended insight that is meant to be taken from this is to see whether or not the publishing
+
+year impacts whether or not people will digitally or physically read a book. For example, would
+
+people be more likely to listen to Pride and Prejudice in an audiobook, or prefer to read the physical
+
+copy, and vice versa for modern books such as The Hate U Give.
+
+![Sketch2](images/sketch2.png) Layer 1:
+
+-   Data = checkouts
+-   Mapping
+    -   x = publicationyear
+    -   y = checkouts
+    -   fill = usageclass
+-   Statistical transformation (stat) **None**
+-   Geometric object (geom)
+    -   geom_smooth()
+    -   geom_point() - For shapes
+-   Position adjustment (position) **None**
+-   Scale Coordinate system (coord) **None**
+-   Faceting (facet) **None - Potentially facet by Usage Class**
+
+[The rationale behind your design choices (e.g., chart type, color scheme, layout):]{.underline}
+
+The rationale behind this new graph was to approach a different kind of graphic that
+
+is quickly accessible, with no legend or much to read on the x-axis nor y-axis. This would
+
+just be so the audience could get an idea of what is happening rather than an in depth
+
+comprehension / analysis of the data. However, I would add numbers to the maximums
+
+and minimums to be honest in the graphic.
+
+[The intended message or insight to be communicated:]{.underline}
+
+The intended insight that is meant to be communicated to the audience is whether or not
+
+people prefer to checkout the physical copy of books that are higher in ranking than books
+
+that are lower in ranking. Beyond this insight, we could infer if people would rather put in
+
+more effort to experience the "traditional experience" with higher ranking books than with
+
+lower ranking books, since ebooks and audiobooks are also much more accessible.
+
+![Sketch2](images/sketch3.png){alt="Sketch2"}
+
+*Final Sketch*
+
+[Grammar of Graphics For Sketch 1]{.underline}
+
+Layer 1:
+
+-   Data = checkouts
+-   Mapping
+    -   x = publicationyear
+    -   y = checkouts
+    -   fill = usageclass
+-   Statistical transformation (stat) **None**
+-   Geometric object (geom)
+    -   geom_smooth()
+-   Position adjustment (position) **None**
+-   Scale Coordinate system (coord) **None**
+-   Faceting (facet) **None**
+
+[The rationale behind your design choices (e.g., chart type, color scheme, layout):]{.underline}
+
+The idea behind this graph was to combine the positives of both graphs, not having a legend
+
+and graphing the most feasible data within the time scope of the class, and making it into a
+
+single graph. I won't need to facet, or do anything to overcomplicate the graphic, but still
+
+can communicate the same insights as the 1st sketch.
+
+[The intended message or insight to be communicated:]{.underline}
+
+The intended insight that is meant to be taken from this is to see whether or not the publishing
+
+year impacts whether or not people will digitally or physically read a book. For example, would
+
+people be more likely to listen to Pride and Prejudice in an audiobook, or prefer to read the physical
+
+copy, and vice versa for modern books such as The Hate U Give. (Exactly the same as sketch1,
+
+just with less reading expected from the audience member).
 
 # Preparing a plot
-
 
 ## Data wrangling
 
@@ -114,10 +253,6 @@ skim(cleaned_checkout$publicationyear_clean)
 
 ## The first plot
 
-TODO: ggplot goes here
-
-TODO: save into plot
-
 ```{r}
 #| label: baseplot
 
@@ -146,6 +281,7 @@ TODO: function theme here
 TODO: apply fundtion theme to the graph
 
 TODO: Accessibility
+
 ```{r}
 #| label: style-function
 
