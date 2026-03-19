@@ -181,7 +181,7 @@ more effort to experience the "traditional experience" with higher ranking books
 
 lower ranking books, since ebooks and audiobooks are also much more accessible.
 
-![Sketch2](images/sketch3.png){alt="Sketch2"}
+![Sketch2](images/sketch3.png)
 
 *Final Sketch*
 
@@ -276,9 +276,7 @@ Make it shine! This is where you take the basic plot you created in the previous
 
 Fine-tuning colors, fonts, and other stylistic elements Adding titles, labels, and annotations to enhance clarity Implementing custom themes or styles to align with your design vision Improving layout, spacing, and aspect ratio for better readability Ensuring accessibility and usability of the visualization
 
-TODO: function theme here
-
-TODO: apply fundtion theme to the graph
+TODO: Finish function
 
 TODO: Accessibility
 
