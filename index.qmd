@@ -26,25 +26,14 @@ Here is a complete list of its variables:
 
 **TODO: Ask at OH - Is this what he means when he says list variables?**
 
-usageclass: denotes if the item is “physical” or “digital.”
-checkouttype: denotes the vendor tool used to check out the item.
-materialtype: describes the type of item checked out (examples: book, song, movie, music, magazine).
-checkoutyear: the 4-digit year of checkout for this record.
-checkoutmonth: the month of checkout for this record.
-checkouts: a count of the number of times the title was checked out within the “checkout month.”
-isbn: a comma-separated list of isbns associated with the item record for the checkout.
-title: the full title and subtitle of an individual item.
-creator: the author or entity responsible for authoring the item according to the spl.
-subjects: the subject of the item as it appears in the catalog.
-publisher: the publisher of the title.
-publicationyear: the year from the catalog record in which the item was published, printed, or copyrighted.
-
+usageclass: denotes if the item is “physical” or “digital.” checkouttype: denotes the vendor tool used to check out the item. materialtype: describes the type of item checked out (examples: book, song, movie, music, magazine). checkoutyear: the 4-digit year of checkout for this record. checkoutmonth: the month of checkout for this record. checkouts: a count of the number of times the title was checked out within the “checkout month.” isbn: a comma-separated list of isbns associated with the item record for the checkout. title: the full title and subtitle of an individual item. creator: the author or entity responsible for authoring the item according to the spl. subjects: the subject of the item as it appears in the catalog. publisher: the publisher of the title. publicationyear: the year from the catalog record in which the item was published, printed, or copyrighted.
 
 # Exploratory work
 
 ## Data exploration
 
 **Some Visualizations and Data Exploration via code**
+
 ```{r}
 #Looking at more popular checkout months
 ggplot(data = checkouts, mapping = aes(x = checkoutmonth, y = checkouts)) +
@@ -52,9 +41,7 @@ ggplot(data = checkouts, mapping = aes(x = checkoutmonth, y = checkouts)) +
   scale_x_continuous(breaks = 1:12)
 ```
 
-In the above plot, we can observe that there are more checkouts during January, July, and August,
-but the least in April, May, and June. The number of checkouts also range from ~160,000 to
-~220,000 per month.
+In the above plot, we can observe that there are more checkouts during January, July, and August, but the least in April, May, and June. The number of checkouts also range from \~160,000 to \~220,000 per month.
 
 ```{r}
 #Looking at type of books checked out across years
@@ -65,10 +52,7 @@ ggplot(
   geom_smooth()
 ```
 
-In the above plot, we can observe how many checkouts ebooks, books, and audiobooks have had
-from 2006 to 2025. As anticipated, we can observe that audiobooks and ebooks have increased in
-checkouts, whereas books have decreased, and that most likely is tied to the internet. 
-
+In the above plot, we can observe how many checkouts ebooks, books, and audiobooks have had from 2006 to 2025. As anticipated, we can observe that audiobooks and ebooks have increased in checkouts, whereas books have decreased, and that most likely is tied to the internet.
 
 ```{r}
 #Looking at type of books checked out across years
@@ -79,49 +63,24 @@ ggplot(
   geom_smooth()
 ```
 
-The above plot is another look at how frequently certain types of books are checked out, specifically
-Digital vs Physical, and as expected, physical books are checked out less frequently as digitalized
-books become more accessible and convenient for people to use as time goes on.
-
+The above plot is another look at how frequently certain types of books are checked out, specifically Digital vs Physical, and as expected, physical books are checked out less frequently as digitalized books become more accessible and convenient for people to use as time goes on.
 
 ```{r}
 #Looking at more popular checkout months
 skim(as.numeric(checkouts$publicationyear))
 ```
 
-My last exploration was more numeric, as I noticed that when trying to graph publication year, I
-would get consistent errors. The publication years (at a glance) range from the mid 1800's to the early
-2000's, but there is also a lot of cleaning that needs to be done for further analysis.
+My last exploration was more numeric, as I noticed that when trying to graph publication year, I would get consistent errors. The publication years (at a glance) range from the mid 1800's to the early 2000's, but there is also a lot of cleaning that needs to be done for further analysis.
 
-**Key Takeaways**
-Overall, the exploratory analysis helped me understand specific patterns such as when I should be
-be seeing more sales on average, such as more digital type of books being sold as the years get
-closer to 2025, and nothing specific to the checkout month other than that in Spring months, we may expect
-more book sales of digital than physical. Additionally, it helps me create expectations for what needs to be cleaned within the 
+**Key Takeaways** Overall, the exploratory analysis helped me understand specific patterns such as when I should be be seeing more sales on average, such as more digital type of books being sold as the years get closer to 2025, and nothing specific to the checkout month other than that in Spring months, we may expect more book sales of digital than physical. Additionally, it helps me create expectations for what needs to be cleaned within the
 
 ## Exploratory sketches
 
-Sketch out at least two distinct visualization ideas on paper or using a digital tool2
-For each sketch, describe:
-The grammar of graphics for the chart (e.g., layers, mappings, scales). It need not be completely worked out yet – for example, you may not have decided on the exact color palette, but you should have a clear idea of the basic structure of the chart and how the data will be mapped to visual channels.
-The rationale behind your design choices (e.g., chart type, color scheme, layout)
-The intended message or insight to be communicated
-Reflect on the strengths and weaknesses of each sketch and explain why you ultimately chose one to pursue
+Sketch out at least two distinct visualization ideas on paper or using a digital tool2 For each sketch, describe: The grammar of graphics for the chart (e.g., layers, mappings, scales). It need not be completely worked out yet – for example, you may not have decided on the exact color palette, but you should have a clear idea of the basic structure of the chart and how the data will be mapped to visual channels. The rationale behind your design choices (e.g., chart type, color scheme, layout) The intended message or insight to be communicated Reflect on the strengths and weaknesses of each sketch and explain why you ultimately chose one to pursue
 
-TODO: Sketches go here
-Layer
-Data
-Mapping
-Statistical transformation (stat)
-Geometric object (geom)
-Position adjustment (position)
-Scale
-Coordinate system (coord)
-Faceting (facet)
-Defaults
-Data
-Mapping
-.
+![Sketch1](images/sketch1.png) Layer Data Mapping Statistical transformation (stat) Geometric object (geom) Position adjustment (position) Scale Coordinate system (coord) Faceting (facet) Defaults Data Mapping
+
+![Sketch2](images/sketch2.png) Layer Data Mapping Statistical transformation (stat) Geometric object (geom) Position adjustment (position) Scale Coordinate system (coord) Faceting (facet) Defaults Data Mapping
 
 # Preparing a plot
 
@@ -139,11 +98,7 @@ TODO: save into plot
 
 Make it shine! This is where you take the basic plot you created in the previous section and refine it to a polished, high-quality visualization. Adjustments you will likely make include:
 
-Fine-tuning colors, fonts, and other stylistic elements
-Adding titles, labels, and annotations to enhance clarity
-Implementing custom themes or styles to align with your design vision
-Improving layout, spacing, and aspect ratio for better readability
-Ensuring accessibility and usability of the visualization
+Fine-tuning colors, fonts, and other stylistic elements Adding titles, labels, and annotations to enhance clarity Implementing custom themes or styles to align with your design vision Improving layout, spacing, and aspect ratio for better readability Ensuring accessibility and usability of the visualization
 
 TODO: function theme here
 
@@ -153,10 +108,7 @@ TODO: apply fundtion theme to the graph
 
 Given the time constraints, it’s unlikely that your chart will be perfect. However, it’s important to reflect on your design choices and the effectiveness of your visualization. Address the following questions in your reflection:
 
-How well does your final visualization communicate the intended message or insight?
-What design choices did you make to enhance clarity and engagement?
-What challenges did you encounter during the design process, and how did you address them?
-If you had more time, what additional improvements or refinements would you make to your visualization?
+How well does your final visualization communicate the intended message or insight? What design choices did you make to enhance clarity and engagement? What challenges did you encounter during the design process, and how did you address them? If you had more time, what additional improvements or refinements would you make to your visualization?
 
 TODO:
 
