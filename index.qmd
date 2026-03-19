@@ -85,21 +85,6 @@ books become more accessible and convenient for people to use as time goes on.
 
 
 ```{r}
-#Looking at type of books checked out across years
-ggplot(
-  data = checkouts,
-  mapping = aes(x = checkoutmonth, y = checkouts, fill = usageclass)
-) +
-  geom_col(position = "dodge") +
-  scale_x_continuous(breaks = 1:12)
-```
-
-The above plot is an observation of how many digital vs physical books are checked out throughout the year.
-I was expecting that more digital books would be checked out during the colder months, but physical stays
-consistent around 250-500 books throughout the year while in April there are over 1500 checkouts, and 
-May and June follow behind at ~1100 and ~750 for digital checkouts. 
-
-```{r}
 #Looking at more popular checkout months
 skim(as.numeric(checkouts$publicationyear))
 ```
@@ -112,7 +97,7 @@ would get consistent errors. The publication years (at a glance) range from the 
 Overall, the exploratory analysis helped me understand specific patterns such as when I should be
 be seeing more sales on average, such as more digital type of books being sold as the years get
 closer to 2025, and nothing specific to the checkout month other than that in Spring months, we may expect
-more book sales of digital than physical.
+more book sales of digital than physical. Additionally, it helps me create expectations for what needs to be cleaned within the 
 
 ## Exploratory sketches
 
@@ -124,6 +109,19 @@ The intended message or insight to be communicated
 Reflect on the strengths and weaknesses of each sketch and explain why you ultimately chose one to pursue
 
 TODO: Sketches go here
+Layer
+Data
+Mapping
+Statistical transformation (stat)
+Geometric object (geom)
+Position adjustment (position)
+Scale
+Coordinate system (coord)
+Faceting (facet)
+Defaults
+Data
+Mapping
+.
 
 # Preparing a plot
 
