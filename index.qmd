@@ -85,6 +85,7 @@ Sketch out at least two distinct visualization ideas on paper or using a digital
 
 # Preparing a plot
 
+
 ## Data wrangling
 
 ```{r}
