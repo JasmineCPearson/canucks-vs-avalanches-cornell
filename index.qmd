@@ -118,8 +118,16 @@ TODO: ggplot goes here
 TODO: save into plot
 
 ```{r}
-baseplot <- ggplot(data = cleaned_checkout, mapping = aes(x = publicationyear_clean, y = checkouts, color = usageclass, shape = usageclass)) +
-  geom_smooth(se = FALSE) 
+baseplot <- ggplot(
+  data = cleaned_checkout,
+  mapping = aes(
+    x = publicationyear_clean,
+    y = checkouts,
+    color = usageclass,
+    shape = usageclass
+  )
+) +
+  geom_smooth(se = FALSE)
 
 baseplot
 ```
@@ -195,8 +203,8 @@ styling_theme <- function() {
 ```
 
 ```{r}
-baseplot + 
-  styling_theme() + 
+baseplot +
+  styling_theme() +
   labs(
     title = "Publication Year vs Checkout Across Mediums",
     subtitle = "This line plot shows the differences between \n
@@ -206,7 +214,7 @@ baseplot +
     y = "Number of Checkouts",
     color = "Medium",
     caption = "Source: Top 500 Novels Dataset"
-  ) 
+  )
 ```
 
 # Reflection
