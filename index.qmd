@@ -35,7 +35,7 @@ usageclass: denotes if the item is “physical” or “digital.” checkouttype
 **Some Visualizations and Data Exploration via code**
 
 ```{r}
-#Looking at more popular checkout months
+#| label: Exploring number of books checked out across months
 ggplot(data = checkouts, mapping = aes(x = checkoutmonth, y = checkouts)) +
   geom_col() +
   scale_x_continuous(breaks = 1:12)
@@ -44,7 +44,7 @@ ggplot(data = checkouts, mapping = aes(x = checkoutmonth, y = checkouts)) +
 In the above plot, we can observe that there are more checkouts during January, July, and August, but the least in April, May, and June. The number of checkouts also range from \~160,000 to \~220,000 per month.
 
 ```{r}
-#Looking at type of books checked out across years
+#| label: Exploring number of books checked out across years
 ggplot(
   data = checkouts,
   mapping = aes(x = checkoutyear, y = checkouts, fill = materialtype)
@@ -55,7 +55,7 @@ ggplot(
 In the above plot, we can observe how many checkouts ebooks, books, and audiobooks have had from 2006 to 2025. As anticipated, we can observe that audiobooks and ebooks have increased in checkouts, whereas books have decreased, and that most likely is tied to the internet.
 
 ```{r}
-#Looking at type of books checked out across years
+#| label: Exploring Types of books checked out across years
 ggplot(
   data = checkouts,
   mapping = aes(x = checkoutyear, y = checkouts, fill = usageclass)
@@ -66,7 +66,7 @@ ggplot(
 The above plot is another look at how frequently certain types of books are checked out, specifically Digital vs Physical, and as expected, physical books are checked out less frequently as digitalized books become more accessible and convenient for people to use as time goes on.
 
 ```{r}
-#Looking at more popular checkout months
+#| label: Exploring Publication Year
 skim(as.numeric(checkouts$publicationyear))
 ```
 
@@ -86,7 +86,12 @@ Sketch out at least two distinct visualization ideas on paper or using a digital
 
 ## Data wrangling
 
-TODO: Data cleaning goes here
+```{r}
+#| label: Data Wrangling
+
+checkouts
+
+```
 
 ## The first plot
 
