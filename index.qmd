@@ -36,7 +36,7 @@ usageclass: denotes if the item is “physical” or “digital.” checkouttype
 **Some Visualizations and Data Exploration via code**
 
 ```{r}
-#| label: Exploring number of books checked out across months
+#| label: exploration-1
 ggplot(data = checkouts, mapping = aes(x = checkoutmonth, y = checkouts)) +
   geom_col() +
   scale_x_continuous(breaks = 1:12)
@@ -45,7 +45,7 @@ ggplot(data = checkouts, mapping = aes(x = checkoutmonth, y = checkouts)) +
 In the above plot, we can observe that there are more checkouts during January, July, and August, but the least in April, May, and June. The number of checkouts also range from \~160,000 to \~220,000 per month.
 
 ```{r}
-#| label: Exploring number of books checked out across years
+#| label: exploration-2
 ggplot(
   data = checkouts,
   mapping = aes(x = checkoutyear, y = checkouts, fill = materialtype)
@@ -56,7 +56,7 @@ ggplot(
 In the above plot, we can observe how many checkouts ebooks, books, and audiobooks have had from 2006 to 2025. As anticipated, we can observe that audiobooks and ebooks have increased in checkouts, whereas books have decreased, and that most likely is tied to the internet.
 
 ```{r}
-#| label: Exploring Types of books checked out across years
+#| label: exploration-3
 ggplot(
   data = checkouts,
   mapping = aes(x = checkoutyear, y = checkouts, fill = usageclass)
@@ -67,7 +67,7 @@ ggplot(
 The above plot is another look at how frequently certain types of books are checked out, specifically Digital vs Physical, and as expected, physical books are checked out less frequently as digitalized books become more accessible and convenient for people to use as time goes on.
 
 ```{r}
-#| label: Exploring Publication Year
+#| label: exploration-4
 skim(as.numeric(checkouts$publicationyear))
 ```
 
@@ -88,7 +88,7 @@ Sketch out at least two distinct visualization ideas on paper or using a digital
 ## Data wrangling
 
 ```{r}
-#| label: Data Wrangling
+#| label: data-wrangling
 
 #cleaning publication year
 cleaned_checkout <- checkouts |>
@@ -118,6 +118,9 @@ TODO: ggplot goes here
 TODO: save into plot
 
 ```{r}
+
+#| label: baseplot
+
 baseplot <- ggplot(
   data = cleaned_checkout,
   mapping = aes(
@@ -141,7 +144,12 @@ Fine-tuning colors, fonts, and other stylistic elements Adding titles, labels, a
 TODO: function theme here
 
 TODO: apply fundtion theme to the graph
+
+TODO: Accessibility
 ```{r}
+
+#| label: Stylistic changes
+
 styling_theme <- function() {
   theme_minimal(
     base_size = 20
