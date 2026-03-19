@@ -118,7 +118,6 @@ TODO: ggplot goes here
 TODO: save into plot
 
 ```{r}
-
 #| label: baseplot
 
 baseplot <- ggplot(
@@ -147,8 +146,7 @@ TODO: apply fundtion theme to the graph
 
 TODO: Accessibility
 ```{r}
-
-#| label: Stylistic changes
+#| label: style-function
 
 styling_theme <- function() {
   theme_minimal(
@@ -211,6 +209,8 @@ styling_theme <- function() {
 ```
 
 ```{r}
+#| label: pretty plot
+
 baseplot +
   styling_theme() +
   labs(
