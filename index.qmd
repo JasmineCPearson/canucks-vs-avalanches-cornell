@@ -14,10 +14,11 @@ format: html
 library(tidyverse)
 library(ggplot2)
 library(skimr)
+library(ggtext)
 
 # add code here
 checkouts <- read_csv("data/top_500_spl_df.csv.gz")
-checkouts
+skim(checkouts)
 ```
 
 The "Top 500 “Greatest” Novels (1021-2015)" dataset consists of book records from the Seattle Public Library that is sized as 350,893 x 46, meaning there are 350,893 records separate, and 46 different variables that could be explored such as if books are digital or physical (usageclass), number of checkouts (checkouts), the title of the book (title), and other relevant data for each record. Important idea to note is that there are only 500 books in this list, but different formats of how the book was utilized, the type of labeling of the subject, and the checkout month of the book, leading to the same book taking up more than 1 row.
@@ -89,7 +90,24 @@ Sketch out at least two distinct visualization ideas on paper or using a digital
 ```{r}
 #| label: Data Wrangling
 
-checkouts
+#cleaning publication year
+cleaned_checkout <- checkouts |>
+  transform(
+    publicationyear_clean = as.numeric(
+      ifelse(
+        regexpr("\\d{4}", publicationyear) > 0,
+        substr(
+          publicationyear,
+          regexpr("\\d{4}", publicationyear),
+          regexpr("\\d{4}", publicationyear) + 3
+        ),
+        NA
+      )
+    )
+  )
+
+# View summary
+skim(cleaned_checkout$publicationyear_clean)
 
 ```
 
@@ -98,6 +116,13 @@ checkouts
 TODO: ggplot goes here
 
 TODO: save into plot
+
+```{r}
+baseplot <- ggplot(data = cleaned_checkout, mapping = aes(x = publicationyear_clean, y = checkouts, color = usageclass, shape = usageclass)) +
+  geom_smooth(se = FALSE) 
+
+baseplot
+```
 
 # Advanced styling
 
@@ -108,6 +133,81 @@ Fine-tuning colors, fonts, and other stylistic elements Adding titles, labels, a
 TODO: function theme here
 
 TODO: apply fundtion theme to the graph
+```{r}
+styling_theme <- function() {
+  theme_minimal(
+    base_size = 20
+  ) +
+    theme(
+      plot.title.position = "plot",
+      plot.title = element_text(
+        hjust = 0.5,
+        color = "black",
+        size = 25,
+        lineheight = 1,
+        margin = margin(b = 5),
+        face = "bold"
+      ),
+      plot.subtitle = element_text(
+        hjust = 0.5,
+        color = "#454141",
+        size = 20,
+        margin = margin(b = 1)
+      ),
+      strip.text = element_text(
+        size = 17,
+        margin = margin(b = 5)
+      ),
+      axis.title = element_text(
+        color = "black",
+        size = 15
+      ),
+      axis.text = element_text(
+        color = "black",
+        size = 14
+      ),
+      axis.text.x = element_text(
+        margin = margin(t = 10)
+      ),
+      axis.title.y = element_text(
+        #        angle = 90,
+        margin = margin(r = 10)
+      ),
+      axis.text.y = element_text(
+        margin = margin(b = 15)
+      ),
+      legend.title = element_text(
+        size = 15
+      ),
+      legend.text = element_text(
+        size = 13
+      ),
+      legend.position = "right",
+      panel.grid.major.x = element_blank(),
+      panel.grid.minor.x = element_blank(),
+      panel.grid.major.y = element_blank(),
+      panel.grid.minor.y = element_blank(),
+      panel.background = element_rect(
+        fill = "white"
+      )
+    )
+}
+```
+
+```{r}
+baseplot + 
+  styling_theme() + 
+  labs(
+    title = "Publication Year vs Checkout Across Mediums",
+    subtitle = "This line plot shows the differences between \n
+                the number of digital and physical books checked \n
+                out across the years.",
+    x = "Year Published",
+    y = "Number of Checkouts",
+    color = "Medium",
+    caption = "Source: Top 500 Novels Dataset"
+  ) 
+```
 
 # Reflection
 
