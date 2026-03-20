@@ -183,7 +183,7 @@ lower ranking books, since ebooks and audiobooks are also much more accessible.
 
 ![Sketch3](images/sketch3.png)
 
-![final sketch](images/finalsketch.png){alt="Sketch2"}
+![Sketch2](images/finalsketch.png)
 
 [Grammar of Graphics For Final Sketch]{.underline}
 
@@ -247,8 +247,12 @@ cleaned_checkout <- checkouts |>
         ),
         NA
       )
-    )
+    ) 
   )
+
+#Filtering to years above 2000
+cleaned_checkout <- cleaned_checkout |>
+  filter(publicationyear_clean > 1999)
 
 # View summary
 skim(cleaned_checkout$publicationyear_clean)
