@@ -181,11 +181,11 @@ more effort to experience the "traditional experience" with higher ranking books
 
 lower ranking books, since ebooks and audiobooks are also much more accessible.
 
-![Sketch2](images/sketch3.png)
+![Sketch3](images/sketch3.png)
 
-*Final Sketch*
+![final sketch](images/finalsketch.png){alt="Sketch2"}
 
-[Grammar of Graphics For Sketch 1]{.underline}
+[Grammar of Graphics For Final Sketch]{.underline}
 
 Layer 1:
 
@@ -209,7 +209,11 @@ and graphing the most feasible data within the time scope of the class, and maki
 
 single graph. I won't need to facet, or do anything to overcomplicate the graphic, but still
 
-can communicate the same insights as the 1st sketch.
+can communicate the same insights as the 1st sketch. Additionally, I had to modify it after
+
+an additonal dig through the data as there are no digital copies for books publishes before
+
+the 2000's in this dataset.
 
 [The intended message or insight to be communicated:]{.underline}
 
