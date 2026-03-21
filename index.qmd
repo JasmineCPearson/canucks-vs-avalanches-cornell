@@ -15,7 +15,6 @@ library(tidyverse)
 library(ggplot2)
 library(skimr)
 library(ggtext)
-library(directlabels)
 
 #Downloading code
 checkouts <- read_csv("data/top_500_spl_df.csv.gz")
@@ -398,15 +397,7 @@ scale_color_manual(values = c("blue", "red"))+
 geom_vline(xintercept = 2020, 
            linetype = "dashed",
            color = "#BFBFBF",
-           size=1.5) + 
-annotate(
-    geom = "text",
-    x = 2018,
-    y = 11,
-    label = "2020",
-    size = 6.25,
-    color = "#BFBFBF"
-  )
+           size=1.5) 
 
 ```
 
@@ -419,3 +410,5 @@ How well does your final visualization communicate the intended message or insig
 TODO:
 
 # Generative AI (GAI) self-reflection
+
+I used Generative AI for the following with the
