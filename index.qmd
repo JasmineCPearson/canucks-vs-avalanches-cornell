@@ -247,7 +247,7 @@ cleaned_checkout <- checkouts |>
         ),
         NA
       )
-    ) 
+    )
   )
 
 #Filtering to years above 2000
@@ -320,8 +320,7 @@ styling_theme <- function() {
         size = 12,
         color = "black"
       ),
-      axis.text.x = element_text(
-      ),
+      axis.text.x = element_text(),
       axis.title.y = element_text(
         margin = margin(r = 10)
       ),
@@ -344,22 +343,8 @@ styling_theme <- function() {
 
 ```{r}
 #| label: pretty plot
-#| fig-alt: |
-#| Line graph titled “Publication Year vs Checkout Across Mediums.”
-#| The x-axis shows years from about 2000 to 2024, and the y-axis
-#| shows number of checkouts. Two lines compare formats: a red line
-#| for Physical books and a blue line for Digital books. Physical
-#| checkouts start higher in the early 2000s, peak around 2007–2008,
-#| then gradually decline to a low around 2020 before slightly
-#| increasing again. Digital checkouts begin lower, rise steadily
-#| with fluctuations, and surpass physical around the mid-2010s,
-#| peaking sharply around 2020 before declining. A vertical dashed
-#| line highlights the year 2020. Overall, the chart shows a shift
-#| from higher physical checkouts early on to higher digital
-#| checkouts in later years.
 
-
-#Plot 
+#Plot
 baseplot +
   styling_theme() +
   labs(
@@ -370,10 +355,10 @@ baseplot +
     color = "Medium",
     caption = "Source: Top 500 Novels Dataset"
   ) +
-guides(color = "none") +
-scale_color_manual(values = c("blue", "red"))+
+  guides(color = "none") +
+  scale_color_manual(values = c("blue", "red")) +
 
-#Digital Label
+  #Digital Label
   annotate(
     geom = "text",
     x = 2007,
@@ -383,7 +368,7 @@ scale_color_manual(values = c("blue", "red"))+
     color = "blue"
   ) +
 
-#Physical Label
+  #Physical Label
   annotate(
     geom = "text",
     x = 2007.5,
@@ -391,13 +376,15 @@ scale_color_manual(values = c("blue", "red"))+
     label = "Physical",
     size = 7,
     color = "red"
-  ) + 
+  ) +
 
-#Covid Year
-geom_vline(xintercept = 2020, 
-           linetype = "dashed",
-           color = "#BFBFBF",
-           size=1.5) 
+  #Covid Year
+  geom_vline(
+    xintercept = 2020,
+    linetype = "dashed",
+    color = "#BFBFBF",
+    size = 1.5
+  )
 
 ```
 
