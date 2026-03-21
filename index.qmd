@@ -403,12 +403,48 @@ geom_vline(xintercept = 2020,
 
 # Reflection
 
-Given the time constraints, it’s unlikely that your chart will be perfect. However, it’s important to reflect on your design choices and the effectiveness of your visualization. Address the following questions in your reflection:
+*Intended Insight: Observe whether or not the publishing year impacts the digital or physical use of a book record.*
 
-How well does your final visualization communicate the intended message or insight? What design choices did you make to enhance clarity and engagement? What challenges did you encounter during the design process, and how did you address them? If you had more time, what additional improvements or refinements would you make to your visualization?
+**Insights:** Overall, I think that the loudest communication from this dataset is that during Covid-19, books
 
-TODO:
+that were published that year were checked out more digitally than physically as libraries were mostly
+
+inaccessible during the pandemic. Additionally, we see that beforehand, there was an increase in e-reading,
+
+but people are coming back to physically reading books published after the pandemic.
+
+Choices: I liked making the 2020 line subtle enough to where it doesn't distract the viewer, but also makes
+
+it clear that 2020 is a year of interest. I also like how I was actually able to use the annotate took above the
+
+lines to replace the legend so that the viewer does not have to do as much reading of the data to understand
+
+what is happening. A third choice I made were the gray lines in the background, which I figured would be the
+
+most helpful for someone who genuinely wanted to understand the average checkouts of the books for each
+
+year.
+
+**Challenges:** After I noticed that there was no data of ebooks for books published before the 2000's, I
+
+had to improvise with the data accessible to me, but still was able to find a trend that could spark a
+
+converstation about the use of digital vs physical books overtime throughout the years they were published.
+
+Additonal Improvements:
+
+Additional Improvements: If I had more time, I would have liked to analyze this against the checkout year,
+
+along with the author's gender (which was within the dataset) and genre to see if there were any biases
+
+towards specific books/genres during the pandemic. More specifically, to see if modern / booktook books
+
+were getting more engagement than other genres such as Sci-Fi or Nonfiction during this time.
 
 # Generative AI (GAI) self-reflection
 
-I used Generative AI for the following with the
+I used Generative AI with the following:
+
+-   Create an R code that uses regex to clean the publication year data
+
+-   Can you create an alt text for this graph
