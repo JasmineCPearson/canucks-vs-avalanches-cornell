@@ -15,6 +15,7 @@ library(tidyverse)
 library(ggplot2)
 library(skimr)
 library(ggtext)
+library(directlabels)
 
 #Downloading code
 checkouts <- read_csv("data/top_500_spl_df.csv.gz")
@@ -284,88 +285,129 @@ Make it shine! This is where you take the basic plot you created in the previous
 
 Fine-tuning colors, fonts, and other stylistic elements Adding titles, labels, and annotations to enhance clarity Implementing custom themes or styles to align with your design vision Improving layout, spacing, and aspect ratio for better readability Ensuring accessibility and usability of the visualization
 
-TODO: Finish function
-
-TODO: Accessibility
-
 ```{r}
 #| label: style-function
 
 styling_theme <- function() {
-  theme_minimal(
-    base_size = 20
-  ) +
+  theme_minimal(base_size = 18) +
     theme(
+      # Titles
       plot.title.position = "plot",
       plot.title = element_text(
-        hjust = 0.5,
+        size = 17,
+        face = "bold",
         color = "black",
-        size = 25,
-        lineheight = 1,
-        margin = margin(b = 5),
-        face = "bold"
+        margin = margin(l = 6)
       ),
       plot.subtitle = element_text(
-        hjust = 0.5,
-        color = "#454141",
-        size = 20,
-        margin = margin(b = 1)
+        size = 14,
+        color = "#7A7A7A",
+        margin = margin(l = 8)
       ),
+
+      # Facet labels
       strip.text = element_text(
-        size = 17,
-        margin = margin(b = 5)
+        size = 12,
+        face = "bold",
+        margin = margin(b = 6)
       ),
+
+      # Axes
       axis.title = element_text(
-        color = "black",
-        size = 15
+        size = 15,
+        color = "black"
       ),
       axis.text = element_text(
-        color = "black",
-        size = 14
+        size = 12,
+        color = "black"
       ),
       axis.text.x = element_text(
-        margin = margin(t = 10)
       ),
       axis.title.y = element_text(
-        #        angle = 90,
         margin = margin(r = 10)
       ),
       axis.text.y = element_text(
-        margin = margin(b = 15)
+        margin = margin(r = 6)
       ),
-      legend.title = element_text(
-        size = 15
-      ),
-      legend.text = element_text(
-        size = 13
-      ),
-      legend.position = "right",
+
+      # Grid (only y-axis for readability)
+      panel.grid.major.y = element_line(color = "#D9D9D9", linewidth = 0.5),
+      panel.grid.minor.y = element_blank(),
       panel.grid.major.x = element_blank(),
       panel.grid.minor.x = element_blank(),
-      panel.grid.major.y = element_blank(),
-      panel.grid.minor.y = element_blank(),
-      panel.background = element_rect(
-        fill = "white"
-      )
+
+      # Background
+      panel.background = element_rect(fill = "white", color = NA),
+      plot.background = element_rect(fill = "white", color = NA)
     )
 }
 ```
 
 ```{r}
 #| label: pretty plot
+#| fig-alt: |
+#| Line graph titled “Publication Year vs Checkout Across Mediums.”
+#| The x-axis shows years from about 2000 to 2024, and the y-axis
+#| shows number of checkouts. Two lines compare formats: a red line
+#| for Physical books and a blue line for Digital books. Physical
+#| checkouts start higher in the early 2000s, peak around 2007–2008,
+#| then gradually decline to a low around 2020 before slightly
+#| increasing again. Digital checkouts begin lower, rise steadily
+#| with fluctuations, and surpass physical around the mid-2010s,
+#| peaking sharply around 2020 before declining. A vertical dashed
+#| line highlights the year 2020. Overall, the chart shows a shift
+#| from higher physical checkouts early on to higher digital
+#| checkouts in later years.
 
+
+#Plot 
 baseplot +
   styling_theme() +
   labs(
     title = "Publication Year vs Checkout Across Mediums",
-    subtitle = "This line plot shows the differences between \n
-                the number of digital and physical books checked \n
-                out across the years.",
+    subtitle = "This line plot shows the differences between the number of digital and physical books checked out across the years.",
     x = "Year Published",
     y = "Number of Checkouts",
     color = "Medium",
     caption = "Source: Top 500 Novels Dataset"
+  ) +
+guides(color = "none") +
+scale_color_manual(values = c("blue", "red"))+
+
+#Digital Label
+  annotate(
+    geom = "text",
+    x = 2007,
+    y = 6.5,
+    label = "Digital",
+    size = 7,
+    color = "blue"
+  ) +
+
+#Physical Label
+  annotate(
+    geom = "text",
+    x = 2007.5,
+    y = 9.25,
+    label = "Physical",
+    size = 7,
+    color = "red"
+  ) + 
+
+#Covid Year
+geom_vline(xintercept = 2020, 
+           linetype = "dashed",
+           color = "#BFBFBF",
+           size=1.5) + 
+annotate(
+    geom = "text",
+    x = 2018,
+    y = 11,
+    label = "2020",
+    size = 6.25,
+    color = "#BFBFBF"
   )
+
 ```
 
 # Reflection
