@@ -3,7 +3,7 @@
 **INFO 3312 Data Communication · Cornell University · Spring 2026 · Project 02 (team "cozy-quilts")**
 **Team:** Jasmine Pearson, Kevin Chang, Aishwarya Khubchandani, Shreya Tuli
 
-🔗 **[View the project →]([https://pages.github.coecis.cornell.edu/info3312-sp26/proj-02-cozy-quilts/presentation.html])**
+🔗 **[View the project →](https://jasminecpearson.github.io/nhl-shot-geography/presentation.html)**
 <!-- Replace REPO-NAME with whatever you name this repo, e.g. nhl-shot-geography -->
 
 <!-- ![Rink map of shot locations](images/rink-map.png)  -->
